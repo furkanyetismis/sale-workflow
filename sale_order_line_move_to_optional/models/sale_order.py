@@ -1,4 +1,4 @@
-from odoo import _, models
+from odoo import models
 from odoo.exceptions import UserError
 
 
@@ -23,7 +23,7 @@ class SaleOrderLine(models.Model):
         sale_order = self.order_id
 
         if sale_order.state not in ["draft", "sent"]:
-            raise UserError(_("You cannot add options to a confirmed order."))
+            raise UserError(self.env._("You cannot add options to a confirmed order."))
 
         values = self._get_values_to_add_to_optional()
         self.env["sale.order.option"].create(values)
