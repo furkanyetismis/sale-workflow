@@ -27,7 +27,7 @@ class TestPartnerProspect(TransactionCase):
         )
         cls.partner4 = cls.partner_model.create({"name": "Partner4"})
 
-        cls.product = cls.env.ref("product.product_product_4")
+        cls.product = cls.env["product.product"].create({"name": "Test Product"})
 
         cls.sale_order1 = cls.sale_order_model.create(
             {
